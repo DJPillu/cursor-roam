@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Never commit real chat data or sandboxes used for manual testing.
+/sandbox/
+*.vscdb
+*.vscdb-wal
+*.vscdb-shm

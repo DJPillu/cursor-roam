@@ -1,0 +1,30 @@
+name: Bug report
+description: Something did not sync, or synced wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `cursor-roam doctor`
+      description: Run it on each machine involved. It shows paths and counts, no chat content.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Command output
+      description: Full output of the failing command (remove anything private).
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Cursor versions and operating systems
+      placeholder: "Windows 11 + WSL Ubuntu, Cursor 3.32.10 / macOS 15, Cursor 3.32.10"
