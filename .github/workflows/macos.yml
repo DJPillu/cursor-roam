@@ -1,0 +1,23 @@
+name: macOS
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"
+  push:
+    tags: ["v*"]
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv run --group dev pytest -q
+      - name: CLI smoke test
+        run: |
+          uv run cursor-roam --version
+          uv run cursor-roam --help
